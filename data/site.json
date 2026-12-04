@@ -5,14 +5,14 @@
   "standingsUrl": "https://www.faf-aff.eus/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=25027571&codcompeticion=24057902",
   "dataSource": {
     "type": "faf",
-    "updatedAt": "2026-11-30T20:13:55.428Z"
+    "updatedAt": "2026-12-04T15:57:02.558Z"
   },
   "nextMatch": {
     "round": 9,
     "opponent": "AKERBELTZ KIROL KLUBA",
-    "date": "2026-12-13",
+    "date": "2026-12-13T18:00:00+01:00",
     "home": false,
-    "venue": "MUNICIPAL VITORIA-GASTEIZ",
+    "venue": "LA VITORIANA-2",
     "competition": {
       "eu": "F7 3. maila · A taldea",
       "es": "3ª División F7 · Grupo A"
@@ -313,9 +313,9 @@
     {
       "round": 9,
       "opponent": "AKERBELTZ KIROL KLUBA",
-      "date": "2026-12-13",
+      "date": "2026-12-13T18:00:00+01:00",
       "home": false,
-      "venue": "MUNICIPAL VITORIA-GASTEIZ",
+      "venue": "LA VITORIANA-2",
       "competition": {
         "eu": "F7 3. maila · A taldea",
         "es": "3ª División F7 · Grupo A"

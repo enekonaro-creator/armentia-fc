@@ -831,7 +831,18 @@ h3 {
   gap: 12px;
 }
 
+.roster-hint {
+  color: #d3d0cc;
+  font-size: .94rem;
+  margin-bottom: 20px;
+}
+
 .player-card {
+  min-width: 0;
+  align-items: flex-start;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
   position: relative;
   display: flex;
   min-height: 170px;
@@ -845,6 +856,7 @@ h3 {
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
+.player-card:focus-visible,
 .player-card:hover {
   border-color: var(--orange);
   transform: translateY(-3px);
@@ -874,7 +886,8 @@ h3 {
 .player-name {
   position: relative;
   z-index: 1;
-  max-width: 80%;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin-top: 44px;
   font-family: var(--display);
   font-size: clamp(1.6rem, 3vw, 2.25rem);
@@ -883,6 +896,102 @@ h3 {
   line-height: 0.9;
   text-transform: uppercase;
 }
+
+.profile-arrow {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  color: #ccc;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.profile-arrow::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  top: -1px;
+  right: -1px;
+  background: currentColor;
+  transform-origin: right center;
+  transform: rotate(-45deg);
+}
+.player-card:is(:hover, :focus-visible) .profile-arrow { color: var(--orange); }
+body:has(.profile[open]) { overflow: hidden; }
+.profile {
+  width: min(92vw, 480px);
+  max-width: none;
+  max-height: 88dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--orange);
+  border-radius: 16px;
+  color: var(--white);
+  background: var(--ink-soft);
+  overscroll-behavior: contain;
+}
+.profile::backdrop { background: rgb(0 0 0 / 78%); }
+.profile-body { padding: clamp(18px, 5vw, 32px); }
+.profile-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: var(--panel);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.profile-close:hover { color: var(--orange); }
+.profile .eyebrow {
+  margin: 0 42px 22px 0;
+  font-size: .88rem;
+  line-height: 1.25;
+  letter-spacing: .07em;
+}
+.profile .eyebrow::before { display: none; }
+#profile-name {
+  display: flex;
+  gap: .24em;
+  font-size: clamp(2.2rem, 11vw, 3.8rem);
+  overflow-wrap: anywhere;
+}
+.profile-number { color: var(--orange); }
+.profile-totals {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  text-align: center;
+  background: #232323;
+  border-radius: 10px;
+  padding: 17px 0;
+  margin: 24px 0 0;
+  font-family: var(--display);
+}
+.profile-totals div { display: flex; flex-direction: column-reverse; }
+.profile-totals div + div { border-left: 1px solid var(--line); }
+.profile-totals dt { color: #ddd; text-transform: uppercase; font-weight: 600; font-size: clamp(.85rem, 3.8vw, 1rem); }
+.profile-totals dd { margin: 0 0 4px; font-size: 2.85rem; line-height: 1; font-weight: 800; }
+.profile-awards h3 {
+  margin: 26px 0 12px;
+  font-size: 1.2rem;
+  letter-spacing: .04em;
+}
+.profile-awards ul { padding: 0; margin: 0; list-style: none; }
+.profile-awards li {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  padding: 9px 0;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.profile-awards strong { color: var(--orange); }
 
 /* Player statistics */
 .player-stats {
@@ -1520,7 +1629,7 @@ h3 {
 
   .player-name {
     margin-top: 36px;
-    font-size: 1.55rem;
+    font-size: clamp(1.2rem, 5.85vw, 1.55rem);
   }
 
   .sponsor-grid {

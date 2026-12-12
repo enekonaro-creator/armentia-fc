@@ -1,3 +1,4 @@
+import "../match-tools.js";
 import { readFile, access } from "node:fs/promises";
 import { resolve } from "node:path";
 
@@ -67,6 +68,8 @@ function validateStats(stats, label) {
 }
 
 validateStats(data.playerStats, "Totales");
+const {unresolved} = globalThis.ArmentiaMatchTools.playerProfiles(data);
+check(!unresolved.length, "MVP sin dorsal reconocido. Revisar alias de " + unresolved.join(", "));
 check(new Set(data.matches.map(m => m.round)).size === data.matches.length, "Hay jornadas repetidas.");
 for (const [index, match] of data.matches.entries()) {
   checkMatch(match, `matches[${index}]`, Number.isInteger(match?.goalsFor));

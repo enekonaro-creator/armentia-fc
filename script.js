@@ -8,6 +8,7 @@ const state = {
 const selectors = {
   menuToggle: document.querySelector("[data-menu-toggle]"),
   navigation: document.querySelector("[data-nav]"),
+  profile: document.querySelector("#player-profile"),
   roster: document.querySelector("[data-roster]"),
   rosterNote: document.querySelector("[data-roster-note]"),
   achievements: document.querySelector("[data-achievements]"),
@@ -234,17 +235,47 @@ function renderAchievements() {
   });
 }
 
-function renderRoster() {
+function openProfile(player) {
+  const panel = selectors.profile;
+  const number = element("span", "profile-number", String(player.number).padStart(2, "0"));
+  panel.querySelector("#profile-name").replaceChildren(number, document.createTextNode(player.name));
+  const totals = panel.querySelector(".profile-totals");
+  totals.replaceChildren();
+  for (const [label, count] of [[translate("profileGoals"), player.goals],
+    [translate("assists"), player.assists], ["MVP", player.awards.length]]) {
+    const box = element("div");
+    box.append(element("dt", "", label), element("dd", "", count));
+    totals.append(box);
+  }
+  panel.querySelector(".profile-awards").hidden = !player.awards.length;
+  const list = panel.querySelector("ul");
+  list.replaceChildren();
+  for (const match of player.awards) {
+    const item = element("li");
+    item.append(element("strong", "", `${translate("roundShort")} ${match.round}`), element("span", "", match.opponent));
+    list.append(item);
+  }
+  panel.showModal();
+}
+
+function renderRoster(profiles) {
   selectors.roster.replaceChildren();
-  [...state.data.players]
+  [...profiles]
     .sort((a, b) => a.number - b.number)
     .forEach((player) => {
-      const card = element("article", "player-card");
+      const card = element("button", "player-card");
+      card.type = "button";
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-controls", "player-profile");
+      card.addEventListener("click", () => openProfile(player));
       card.dataset.number = player.number;
       card.append(
         element("span", "player-number", String(player.number).padStart(2, "0")),
         element("span", "player-name", player.name)
       );
+      const arrow = element("span", "profile-arrow");
+      arrow.setAttribute("aria-hidden", "true");
+      card.append(arrow);
       selectors.roster.append(card);
     });
 }
@@ -343,15 +374,11 @@ function renderStandings() {
   });
 }
 
-function renderPlayerStats() {
+function renderPlayerStats({profiles, other}) {
   selectors.statsSummary.replaceChildren();
   selectors.playerChart.replaceChildren();
 
-  const savedStats = new Map((state.data.playerStats ?? []).map((item) => [item.number, item]));
-  const namedStats = (state.data.playerStats ?? []).filter((item) => !Number.isInteger(item.number) && item.name);
-  const players = state.data.players
-    .map((player) => ({ ...player, goals: savedStats.get(player.number)?.goals ?? 0, assists: savedStats.get(player.number)?.assists ?? 0 }))
-    .concat(namedStats)
+  const players = profiles.concat(other)
     .filter((player) => player.goals > 0 || player.assists > 0)
     .sort((a, b) => (b.goals + b.assists) - (a.goals + a.assists) || b.goals - a.goals);
 
@@ -445,10 +472,11 @@ function renderDynamicContent() {
   renderMatchCard(selectors.nextMatch, state.data.nextMatch, "next");
   renderMatchCard(selectors.lastMatch, state.data.lastMatch, "last");
   renderAchievements();
-  renderRoster();
+  const stats = ArmentiaMatchTools.playerProfiles(state.data);
+  renderRoster(stats.profiles);
   renderFixtures();
   renderStandings();
-  renderPlayerStats();
+  renderPlayerStats(stats);
   renderSponsors();
   renderGallery();
 
@@ -496,6 +524,9 @@ function bindInteractions() {
     if (event.key === "Escape") closeMenu();
   });
 
+  selectors.profile.addEventListener("click", (event) => {
+    if (event.target === selectors.profile) selectors.profile.close();
+  });
   selectors.lightboxClose.addEventListener("click", () => selectors.lightbox.close());
   selectors.lightbox.addEventListener("click", (event) => {
     if (event.target === selectors.lightbox) selectors.lightbox.close();

@@ -38,7 +38,7 @@
         "assists": 0
       },
       {
-        "name": "Aner",
+        "number": 69,
         "goals": 1,
         "assists": 1
       },
@@ -53,7 +53,7 @@
         "assists": 0
       },
       {
-        "name": "Ekhi",
+        "number": 10,
         "goals": 1,
         "assists": 0
       },
@@ -170,12 +170,12 @@
       "mvp": "Ekhi",
       "playerStats": [
         {
-          "name": "Ekhi",
+          "number": 10,
           "goals": 3,
           "assists": 0
         },
         {
-          "name": "Aner",
+          "number": 69,
           "goals": 1,
           "assists": 0
         },
@@ -185,7 +185,7 @@
           "assists": 0
         },
         {
-          "name": "Erlantz",
+          "number": 6,
           "goals": 0,
           "assists": 1
         }
@@ -269,7 +269,7 @@
           "assists": 0
         },
         {
-          "name": "Ekhi",
+          "number": 10,
           "goals": 0,
           "assists": 1
         }
@@ -317,7 +317,7 @@
       "mvp": "Sarri",
       "playerStats": [
         {
-          "name": "Ekhi",
+          "number": 10,
           "goals": 2,
           "assists": 0
         },
@@ -359,7 +359,7 @@
           "assists": 0
         },
         {
-          "name": "Aner",
+          "number": 69,
           "goals": 1,
           "assists": 1
         },
@@ -374,7 +374,7 @@
           "assists": 0
         },
         {
-          "name": "Ekhi",
+          "number": 10,
           "goals": 1,
           "assists": 0
         },
@@ -751,17 +751,17 @@
       "assists": 2
     },
     {
-      "name": "Ekhi",
+      "number": 10,
       "goals": 6,
       "assists": 1
     },
     {
-      "name": "Aner",
+      "number": 69,
       "goals": 2,
       "assists": 1
     },
     {
-      "name": "Erlantz",
+      "number": 6,
       "goals": 0,
       "assists": 1
     },
@@ -805,23 +805,40 @@
     },
     {
       "number": 5,
-      "name": "DJ"
+      "name": "DJ",
+      "aliases": [
+        "Iván"
+      ]
     },
     {
       "number": 6,
-      "name": "García"
+      "name": "García",
+      "aliases": [
+        "Erlantz"
+      ]
     },
     {
       "number": 7,
-      "name": "Lier"
+      "name": "Lier",
+      "aliases": [
+        "Chubi",
+        "Txuvi"
+      ]
     },
     {
       "number": 8,
-      "name": "Areitio"
+      "name": "Areitio",
+      "aliases": [
+        "Julen"
+      ]
     },
     {
       "number": 10,
-      "name": "Zubi"
+      "name": "Zubi",
+      "aliases": [
+        "Eki",
+        "Ekhi"
+      ]
     },
     {
       "number": 11,
@@ -865,7 +882,10 @@
     },
     {
       "number": 69,
-      "name": "A. Ugalde"
+      "name": "A. Ugalde",
+      "aliases": [
+        "Aner"
+      ]
     },
     {
       "number": 97,
@@ -1013,7 +1033,12 @@
       "calendarNote": "Ordua baieztatuta duten partidak bakarrik. Ordutegia aldatzen bada, gehitu berriro.",
       "downloadCalendar": "Deskargatu egutegia",
       "awaitingScore": "Emaitzaren zain",
-      "menuClose": "Menua itxi"
+      "menuClose": "Menua itxi",
+      "profileHint": "Aukeratu jokalari bat bere estatistikak ikusteko.",
+      "profileTitle": "Jokalariaren fitxa",
+      "profileGoals": "Golak",
+      "profileAwards": "MVP sariak",
+      "profileClose": "Itxi"
     },
     "es": {
       "skipLink": "Ir al contenido",
@@ -1108,7 +1133,12 @@
       "calendarNote": "Solo partidos con hora confirmada. Si cambia el horario, vuelve a añadirlos.",
       "downloadCalendar": "Descargar calendario",
       "awaitingScore": "Resultado pendiente",
-      "menuClose": "Cerrar menú"
+      "menuClose": "Cerrar menú",
+      "profileHint": "Elige un jugador para ver sus estadísticas.",
+      "profileTitle": "Ficha del jugador",
+      "profileGoals": "Goles",
+      "profileAwards": "Premios MVP",
+      "profileClose": "Cerrar"
     }
   },
   "competition": {

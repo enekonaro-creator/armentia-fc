@@ -18,9 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261212">
-  <script src="match-tools.js?v=20261102-venues" defer></script>
-  <script src="script.js?v=20261212" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261212-taldea">
+  <script src="match-tools.js?v=20261212-taldea" defer></script>
+  <script src="script.js?v=20261212-taldea" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Edukira joan</a>
@@ -170,6 +170,7 @@
           </div>
           <p class="section-note" data-roster-note data-i18n="rosterProvisional">Behin-behineko zerrenda</p>
         </div>
+        <p class="roster-hint" data-i18n="profileHint">Aukeratu jokalari bat bere estatistikak ikusteko.</p>
         <div class="roster-grid" data-roster aria-live="polite"></div>
       </div>
     </section>
@@ -263,6 +264,19 @@
       <p>© <span data-year></span> Armentia FC</p>
     </div>
   </footer>
+
+  <dialog class="profile" id="player-profile" aria-labelledby="profile-name">
+    <div class="profile-body">
+      <form method="dialog"><button class="profile-close" type="submit" autofocus><span class="sr-only" data-i18n="profileClose">Itxi</span><span aria-hidden="true">×</span></button></form>
+      <p class="eyebrow"><span data-season>2026/27</span><span aria-hidden="true">·</span><span data-i18n="profileTitle">Jokalariaren fitxa</span></p>
+      <h2 id="profile-name"></h2>
+      <dl class="profile-totals"></dl>
+      <section class="profile-awards" hidden>
+        <h3 data-i18n="profileAwards">MVP sariak</h3>
+        <ul></ul>
+      </section>
+    </div>
+  </dialog>
 
   <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-caption">
     <button class="lightbox-close" type="button" data-lightbox-close aria-label="Itxi / Cerrar">×</button>

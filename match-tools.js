@@ -32,5 +32,36 @@
     const official = Number.isInteger(match.goalsFor) ? {goalsFor: match.goalsFor, goalsAgainst: match.goalsAgainst} : null;
     return {...match, goalsFor: o.goalsFor, goalsAgainst: o.goalsAgainst, scoreOverride: o, officialScore: official, scoreDisputed: !official || official.goalsFor !== o.goalsFor || official.goalsAgainst !== o.goalsAgainst};
   }
-  root.ArmentiaMatchTools = {timed, calendar, preserveScore, verifiedVenue};
+  // Season totals are already aggregated. Each award is counted once from matches,
+  // never from the duplicate lastMatch or from the list of goal contributors.
+  function playerProfiles({players, playerStats = [], matches = []}) {
+    const normalize = value => value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const byName = new Map();
+    const profiles = players.map(player => {
+      const profile = {...player, goals: 0, assists: 0, awards: []};
+      for (const name of [player.name, ...(player.aliases || [])]) {
+        const key = normalize(name);
+        if (byName.has(key) && byName.get(key) !== profile) throw new Error("Alias ambiguo: " + name);
+        byName.set(key, profile);
+      }
+      return profile;
+    });
+    const byNumber = new Map(profiles.map(profile => [profile.number, profile]));
+    const other = [];
+    for (const stat of playerStats) {
+      const profile = stat.number != null ? byNumber.get(stat.number) : byName.get(normalize(stat.name));
+      if (!profile) { other.push(stat); continue; }
+      if (profile.hasStats) throw new Error("Totales duplicados: " + profile.name);
+      Object.assign(profile, {goals: stat.goals, assists: stat.assists, hasStats: true});
+    }
+    const unresolved = [];
+    for (const match of matches) {
+      if (!match.mvp) continue;
+      const winner = byName.get(normalize(match.mvp));
+      if (winner) winner.awards.push(match);
+      else unresolved.push(match.mvp);
+    }
+    return {profiles, other, unresolved};
+  }
+  root.ArmentiaMatchTools = {timed, calendar, preserveScore, verifiedVenue, playerProfiles};
 })(globalThis);

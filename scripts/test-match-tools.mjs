@@ -24,3 +24,14 @@ assert.ok(long.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
 assert.ok(long.includes('\\,'));
 assert.ok(calendar([{...m,date:'2027-07-04T16:00:00+02:00'}],'2026/27').includes('DTSTART:20270704T140000Z'));
 console.log('Calendar time zones, escaping and score override regression checks passed.');
+
+const profiles = globalThis.ArmentiaMatchTools.playerProfiles;
+const players = [{number:5, name:"DJ", aliases:["Iván"]}, {number:10, name:"Zubi", aliases:["Eki", "Ekhi"]}, {number:6,name:"García"}];
+const matches = [{round:3,mvp:"Ekhi"},{round:5,mvp:"IVAN"},{round:6,mvp:"DJ"}];
+const playerStats = [{number:10, goals:6, assists:1}];
+const result = profiles({players, matches, playerStats, lastMatch:matches.at(-1)});
+assert.deepEqual(result.unresolved, []);
+assert.deepEqual(result.profiles.map(p => [p.goals, p.assists, p.awards.length]), [[0,0,2],[6,1,1],[0,0,0]]);
+assert.throws(() => profiles({players,playerStats:[...playerStats,{name:"Eki",goals:6,assists:1}]}), /duplicados/);
+assert.throws(() => profiles({players:[...players,{number:12, name:"Eki"}]}), /ambiguo/);
+console.log("OK · Fichas, alias, totales y premios por jornada.");

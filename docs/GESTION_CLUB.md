@@ -4,7 +4,7 @@
 
 La fuente publicada es `data/site.json`. Cada partido guarda sus goles, asistencias, MVP y enlace a la publicación. `playerStats` conserva el resumen de temporada; al editar un partido se deben recalcular los totales y ejecutar `npm test`.
 
-No asignar dorsales por suposición. Sarri es el nombre público de Martxel. Los datos por nombre de Ekhi, Aner y Erlantz se conservan hasta confirmar sus dorsales. Las fotos deben estar etiquetadas por el club; no identificar personas comparando caras.
+No asignar dorsales por suposición. Sarri es el nombre público de Martxel. Los dorsales confirmados son 5 DJ (Iván), 6 García (Erlantz), 7 Lier (Chubi), 8 Areitio (Julen), 10 Zubi (Eki, también escrito Ekhi) y 69 A. Ugalde (Aner). Usar el dorsal en playerStats y el nombre de plantilla o un alias confirmado en mvp. Las fichas muestran los totales guardados y cuentan los MVP de matches, sin duplicar lastMatch. Las fotos deben estar etiquetadas por el club; no identificar personas comparando caras.
 
 ## Correcciones de resultados
 

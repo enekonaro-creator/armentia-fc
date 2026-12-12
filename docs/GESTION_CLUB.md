@@ -24,7 +24,11 @@ Previa 9:16. Carrusel de resultado 4:5, 1080×1350: portada con foto real rotati
 
 Las bases de Canva convertidas desde PNG requieren revisión: la conversión puede modificar texto y elementos. Sustituir los datos históricos antes de exportar. El resultado 0–10 histórico no es correcto: fue 0–9, Sarri 1 gol y 1 asistencia.
 
-Preparar → revisión y OK de Eneko → publicación → comprobar enlace. No duplicar un envío que esté procesándose.
+La previa en historias de Instagram está autorizada para publicación automática. Se prepara con los datos del club y se programa en Metricool exactamente 24 horas antes del inicio, calculando el instante en UTC y mostrando la hora de Madrid. Usar BIHAR o GAUR según el día de difusión. Revisar visualmente el arte final, el orden local/visitante, los patrocinadores y la hora. Comprobar el estado del envío antes de volver a intentarlo. Una programación pendiente no acredita la publicación.
+
+Para resultados, MVP y otras piezas se mantiene la revisión y el OK de Eneko antes de publicar. Contrastar el marcador en orden local/visitante con los goles por jugador. Usar Berdinketa en los empates. Añadir reportUrl al partido tras comprobar el enlace y su contenido.
+
+Registrar en privado el original de cada portada, la jornada, el tipo de pieza y el estado. Comprobar todas las portadas publicadas y programadas, también del mismo partido. Un recorte cuenta como la misma foto. Solo se permite repetir en la diapositiva del MVP. Si falta el nombre del archivo, cotejar la imagen con el histórico antes de elegir.
 
 ## Seguimiento
 

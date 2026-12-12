@@ -41,8 +41,9 @@ switch (mode) {
     break;
   }
   case "result": {
-    const goalsFor = Number.parseInt(required("GOALS_FOR"), 10);
-    const goalsAgainst = Number.parseInt(required("GOALS_AGAINST"), 10);
+    const values = [required("GOALS_FOR"), required("GOALS_AGAINST")];
+    if (!values.every(v => /^\d+$/.test(v))) throw new Error("Marcador inválido.");
+    const [goalsFor, goalsAgainst] = values.map(Number);
     if (!Number.isInteger(goalsFor) || goalsFor < 0 || !Number.isInteger(goalsAgainst) || goalsAgainst < 0) {
       throw new Error("Los goles deben ser enteros positivos o cero.");
     }

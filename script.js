@@ -47,18 +47,31 @@ function localized(value) {
   return value?.[state.language] ?? value?.eu ?? value?.es ?? "";
 }
 
+// Keep Madrid time in 24-hour format, even on browsers with limited locale data.
+function madridFormat(date, locale, options) {
+  const format = new Intl.DateTimeFormat(locale, { ...options, hourCycle: "h23" });
+  if (format.resolvedOptions().locale.startsWith(locale.slice(0, 2))) return format.format(date);
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(date);
+  const p = Object.fromEntries(parts.map(({type, value}) => [type, value]));
+  return [p.day, p.month, ...(options.year ? [p.year] : [])].join("/") +
+    (options.hour ? ` · ${p.hour}:${p.minute}` : "");
+}
+
 function formatDate(value) {
   const locale = state.language === "eu" ? "eu-ES" : "es-ES";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat(locale, {
+  return madridFormat(date, locale, {
     timeZone: "Europe/Madrid",
     weekday: "long",
     day: "numeric",
     month: "long",
     ...(value.includes("T") ? { hour: "2-digit", minute: "2-digit" } : {})
-  }).format(date) + (value.includes("T") ? "" : ` · ${translate("timePending")}`);
+  }) + (value.includes("T") ? "" : ` · ${translate("timePending")}`);
 }
 
 function formatShortDate(value) {
@@ -66,26 +79,26 @@ function formatShortDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
 
-  return new Intl.DateTimeFormat(locale, {
+  return madridFormat(date, locale, {
     timeZone: "Europe/Madrid",
     day: "2-digit",
     month: "short",
     ...(value.includes("T") ? { hour: "2-digit", minute: "2-digit" } : {})
-  }).format(date) + (value.includes("T") ? "" : ` · ${translate("timePending")}`);
+  }) + (value.includes("T") ? "" : ` · ${translate("timePending")}`);
 }
 
 function formatSyncDate(value) {
   const locale = state.language === "eu" ? "eu-ES" : "es-ES";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat(locale, {
+  return madridFormat(date, locale, {
     timeZone: "Europe/Madrid",
     day: "numeric",
     month: "short",
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit"
-  }).format(date);
+  });
 }
 
 function applyTranslations() {
@@ -116,6 +129,13 @@ function applyTranslations() {
   document.querySelector('meta[name="description"]')?.setAttribute("content", descriptions[state.language]);
 }
 
+function started(match) {
+  if (ArmentiaMatchTools.timed(match)) return Date.parse(match.date) <= Date.now();
+  const parts = new Intl.DateTimeFormat("en", {timeZone:"Europe/Madrid", year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts();
+  const {year, month, day} = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return match.date < `${year}-${month}-${day}`;
+}
+
 function renderMatchCard(container, match, type) {
   container.replaceChildren();
 
@@ -126,11 +146,13 @@ function renderMatchCard(container, match, type) {
   }
 
   const label = element("div", "match-label");
+  const pending = type === "next" && started(match);
   label.append(
-    element("span", "", translate(type === "next" ? "nextMatch" : "lastMatch")),
+    element("span", "", translate(pending ? "awaitingScore" : type === "next" ? "nextMatch" : "lastMatch")),
     element("time", "match-date", formatDate(match.date))
   );
 
+  label.querySelector("time").dateTime = match.date;
   const teams = element("div", "match-teams");
   const armentia = element("span", "match-team", "Armentia FC");
   const opponent = element("span", "match-team", match.opponent);
@@ -148,6 +170,7 @@ function renderMatchCard(container, match, type) {
 
   const meta = element("p", "match-meta");
   meta.append(
+    ...(match.round ? [element("span", "", `${translate("roundShort")} ${match.round}`)] : []),
     element("span", "", translate(match.home ? "home" : "away")),
     element("span", "", match.venue || translate("venuePending")),
     element("span", "", localized(match.competition))
@@ -176,7 +199,7 @@ function matchActions(match) {
     map.title = `${match.venue} · ${venue.address}`;
     map.target = "_blank"; map.rel = "noopener"; actions.append(map);
   }
-  if (!Number.isInteger(match.goalsFor) && ArmentiaMatchTools.timed(match)) {
+  if (!Number.isInteger(match.goalsFor) && ArmentiaMatchTools.timed(match) && !started(match)) {
     const button = element("button", "match-action", translate("addCalendar")); button.type = "button";
     button.addEventListener("click", () => downloadCalendar([match])); actions.append(button);
   }
@@ -241,10 +264,14 @@ function renderFixtureList(titleKey, matches, className) {
     const round = element("span", "fixture-round", `${translate("roundShort")} ${match.round ?? "–"}`);
     const opponent = element("strong", "fixture-opponent", match.opponent);
     const detail = element("span", "fixture-detail", `${formatShortDate(match.date)} · ${translate(match.home ? "home" : "away")}${match.venue ? ` · ${match.venue}` : ""}`);
-    const result = match.goalsFor === undefined || match.goalsFor === null
-      ? element("span", "fixture-time", translate("pending"))
-      : element("strong", "fixture-result", `${match.goalsFor}–${match.goalsAgainst}`);
-    item.append(round, opponent, detail, result);
+    item.append(round, opponent, detail);
+    if (Number.isInteger(match.goalsFor)) {
+      opponent.textContent = match.home ? `Armentia FC – ${match.opponent}` : `${match.opponent} – Armentia FC`;
+      const score = match.home ? `${match.goalsFor}–${match.goalsAgainst}` : `${match.goalsAgainst}–${match.goalsFor}`;
+      item.append(element("strong", "fixture-result", score));
+    } else if (started(match)) {
+      detail.textContent += ` · ${translate("awaitingScore")}`;
+    }
     item.append(matchActions(match));
     if (match.playerStats?.length) item.append(matchDetails(match));
     list.append(item);
@@ -257,11 +284,14 @@ function renderFixtures() {
   selectors.fixtures.replaceChildren();
   const matches = Array.isArray(state.data.matches) ? state.data.matches : [];
   const played = matches.filter((match) => Number.isInteger(match.goalsFor)).reverse();
-  const upcoming = matches.filter((match) => !Number.isInteger(match.goalsFor));
+  const unscored = matches.filter(match => !Number.isInteger(match.goalsFor));
+  const upcoming = unscored.filter(match => !started(match));
+  const awaiting = unscored.filter(started);
   selectors.fixtures.append(
     renderFixtureList("playedMatches", played, "played"),
     renderFixtureList("upcomingMatches", upcoming, "upcoming")
   );
+  if (awaiting.length) selectors.fixtures.append(renderFixtureList("awaitingScore", awaiting, "awaiting"));
   const upcomingTimed = upcoming.filter(ArmentiaMatchTools.timed);
   if (upcomingTimed.length) {
     const button = element("button", "match-action", translate("downloadCalendar")); button.type = "button";
@@ -275,7 +305,7 @@ function renderFixtures() {
 
   const synced = state.data.dataSource?.updatedAt;
   if (synced) {
-    selectors.syncStatus.textContent = translate("syncedData");
+    selectors.syncStatus.textContent = `${translate("syncedData")} · ${formatSyncDate(synced)}`;
     selectors.syncStatus.dataset.ready = "true";
     selectors.lastSync.textContent = formatSyncDate(synced);
     selectors.lastSync.dateTime = synced;
@@ -431,15 +461,16 @@ function renderDynamicContent() {
 }
 
 function setLanguage(language) {
-  if (!state.data.translations[language]) return;
+  if (!state.data?.translations[language]) return;
   state.language = language;
-  localStorage.setItem("armentia-language", language);
+  try { localStorage.setItem("armentia-language", language); } catch { /* Storage is optional. */ }
   applyTranslations();
   renderDynamicContent();
 }
 
 function closeMenu() {
   selectors.menuToggle.setAttribute("aria-expanded", "false");
+  if (state.data) selectors.menuToggle.querySelector(".sr-only").textContent = translate("menuOpen");
   selectors.navigation.dataset.open = "false";
   document.body.classList.remove("menu-open");
 }
@@ -453,6 +484,7 @@ function bindInteractions() {
     const isOpen = selectors.menuToggle.getAttribute("aria-expanded") === "true";
     selectors.menuToggle.setAttribute("aria-expanded", String(!isOpen));
     selectors.navigation.dataset.open = String(!isOpen);
+    if (state.data) selectors.menuToggle.querySelector(".sr-only").textContent = translate(isOpen ? "menuOpen" : "menuClose");
     document.body.classList.toggle("menu-open", !isOpen);
   });
 
@@ -471,6 +503,7 @@ function bindInteractions() {
 }
 
 async function initialize() {
+  bindInteractions();
   document.querySelector("[data-year]").textContent = new Date().getFullYear();
 
   try {
@@ -478,14 +511,14 @@ async function initialize() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     state.data = await response.json();
 
-    const savedLanguage = localStorage.getItem("armentia-language");
+    let savedLanguage;
+    try { savedLanguage = localStorage.getItem("armentia-language"); } catch { /* Default to Basque. */ }
     state.language = state.data.translations[savedLanguage]
       ? savedLanguage
       : state.data.defaultLanguage;
 
     applyTranslations();
     renderDynamicContent();
-    bindInteractions();
   } catch (error) {
     console.error("No se han podido cargar los datos de la web:", error);
     const message = "Ezin izan dira denboraldiko datuak kargatu / No se han podido cargar los datos de la temporada.";

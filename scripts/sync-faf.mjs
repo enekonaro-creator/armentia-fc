@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, appendFile } from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -208,7 +209,8 @@ async function addVenue(match, cookie) {
   });
   if (!card) throw new Error(`No se reconoce el partido de la jornada ${match.round}.`);
   const field = card.match(/<a\b[^>]*href=["'][^"']*NFG_VisCampos[^"']*["'][^>]*>([\s\S]*?)<\/a>/i);
-  match.venue = field ? text(field[1]) : "";
+  if (field && text(field[1])) match.venue = text(field[1]);
+  else if (match.venue) console.warn("::warning::FAF sin campo en J" + match.round + ". Se conserva el último campo conocido.");
 }
 
 const fafOrigin = new URL(config.teamUrl).origin;
@@ -228,12 +230,20 @@ if (matches.some((match) => !standings.some((team) => normalize(team.team) === n
 }
 await import("../match-tools.js");
 const previousSite = JSON.parse(await readFile(sitePath, "utf8"));
+const sameSeason = previousSite.season === `${config.season.slice(0, 4)}/${config.season.slice(-2)}`;
+if (sameSeason && (matches.length < previousSite.matches.length || standings.length < previousSite.standings.length)) {
+  throw new Error("Respuesta FAF incompleta o baja de un equipo. Revisar antes de reemplazar el calendario.");
+}
 for (const match of matches) {
-  const previous = previousSite.season === `${config.season.slice(0, 4)}/${config.season.slice(-2)}`
+  const previous = sameSeason
     ? previousSite.matches.find((item) => item.round === match.round && normalize(item.opponent) === normalize(match.opponent) && item.home === match.home)
     : null;
   if (previous) {
-    if (!match.venue) match.venue = previous.venue;
+    if (!match.venue && match.date === previous.date) match.venue = previous.venue;
+    if (Number.isInteger(previous.goalsFor) && !Number.isInteger(match.goalsFor)
+        && !previous.clubReported && !previous.scoreOverride) {
+      throw new Error("La FAF ha omitido un resultado anterior en J" + match.round + ". Revisar antes de publicar.");
+    }
     Object.assign(match, globalThis.ArmentiaMatchTools.preserveScore(match, previous));
     if (previous.reportUrl) match.reportUrl = previous.reportUrl;
     if (previous.mvp) match.mvp = previous.mvp;
@@ -250,7 +260,13 @@ const played = matches.filter((match) => Number.isInteger(match.goalsFor));
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(new Date());
 const upcoming = matches.filter((match) => !Number.isInteger(match.goalsFor) && match.date.slice(0, 10) >= today);
 if (config.seasonId) {
-  const refresh = new Set([upcoming[0], played.at(-1), ...upcoming.filter((match) => match.date.includes("T"))]);
+  // Recheck the next venue daily. Other rounds only need a lookup on first
+  // confirmation, rescheduling, missing venue or approaching match day.
+  const refresh = new Set([upcoming[0], ...upcoming.filter(match =>
+    match.date.includes("T") && (!match.venue || Date.parse(match.date) < Date.now() + 72 * 3600000)
+  )]);
+  const last = played.at(-1);
+  if (last && !last.venue) refresh.add(last);
   for (const match of refresh) if (match) await addVenue(match, sessionCookie);
 }
 
@@ -259,19 +275,19 @@ if (dryRun) {
   process.exit(0);
 }
 
-const site = JSON.parse(await readFile(sitePath, "utf8"));
-const changed = JSON.stringify({ matches: site.matches, standings: site.standings }) !== JSON.stringify({ matches, standings });
-site.matches = matches;
-site.standings = standings;
-site.lastMatch = played.at(-1) ?? null;
-site.nextMatch = upcoming[0] ?? null;
-site.standingsUrl = latestStandingsUrl.href;
-site.competition = config.competition;
-site.dataSource = {
-  type: "faf",
-  updatedAt: changed ? new Date().toISOString() : site.dataSource?.updatedAt ?? new Date().toISOString()
+const fields = {
+  matches, standings,
+  lastMatch: played.at(-1) ?? null,
+  nextMatch: upcoming[0] ?? null,
+  standingsUrl: latestStandingsUrl.href,
+  competition: config.competition
 };
-
-await writeFile(sitePath, `${JSON.stringify(site, null, 2)}\n`, "utf8");
-console.log(`FAF sincronizada: ${matches.length} partidos y ${standings.length} equipos.`);
-
+const changed = Object.entries(fields).some(([key, value]) => !isDeepStrictEqual(previousSite[key], value));
+if (changed) {
+  const site = { ...previousSite, ...fields, dataSource: { type: "faf", updatedAt: new Date().toISOString() } };
+  await writeFile(sitePath, `${JSON.stringify(site, null, 2)}\n`, "utf8");
+  console.log(`FAF sincronizada: ${matches.length} partidos y ${standings.length} equipos.`);
+} else {
+  console.log("Sin cambios deportivos. Se conserva el archivo y la fecha anterior.");
+}
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);

@@ -14,12 +14,13 @@
   <title>Armentia FC · 2026/27</title>
   <link rel="canonical" href="https://armentiafc.com/">
   <link rel="icon" href="assets/images/escudo.png" type="image/png">
+  <link rel="preload" href="data/site.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261102-tools">
+  <link rel="stylesheet" href="style.css?v=20261212">
   <script src="match-tools.js?v=20261102-venues" defer></script>
-  <script src="script.js?v=20261102-venues" defer></script>
+  <script src="script.js?v=20261212" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipLink">Edukira joan</a>
@@ -56,7 +57,10 @@
 
   <main id="main-content">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-media" src="assets/images/gallery/equipo.jpg" alt="" aria-hidden="true" fetchpriority="high">
+      <picture>
+        <source type="image/webp" srcset="assets/images/gallery/equipo.webp">
+        <img class="hero-media" src="assets/images/gallery/equipo.jpg" width="1303" height="869" alt="" aria-hidden="true" fetchpriority="high">
+      </picture>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="container hero-content">
         <p class="eyebrow"><span data-i18n="seasonLabel">Denboraldia</span> <strong data-season>2026/27</strong></p>
@@ -91,6 +95,10 @@
           </article>
         </div>
 
+        <div class="match-shortcuts">
+          <a class="match-action" href="#calendar-title" data-i18n="calendarTitle">Egutegia eta emaitzak</a>
+          <a class="match-action" href="#standings-title" data-i18n="standingsTitle">Sailkapena</a>
+        </div>
         <div class="competition-grid">
           <section class="competition-panel" aria-labelledby="calendar-title">
             <div class="panel-heading">
@@ -110,7 +118,7 @@
                 <h3 id="standings-title" data-i18n="standingsTitle">Sailkapena</h3>
               </div>
             </div>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-labelledby="standings-title">
               <table class="standings-table" data-standings-table hidden>
                 <thead>
                   <tr>

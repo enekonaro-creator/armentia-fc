@@ -28,7 +28,7 @@ La automatización valida los datos, crea el commit y GitHub Pages publica el ca
 
 ### Sincronización con la Federación Alavesa
 
-El flujo **Sincronizar Federación** se ejecuta una vez al día (07:15 UTC) y al actualizar su configuración. Lee el calendario del equipo, la clasificación y el campo de los partidos programados. Valida la temporada y los rivales antes de guardar. Si hay cambios, los sube y solicita expresamente la publicación en GitHub Pages.
+El flujo **Sincronizar Federación** se ejecuta una vez al día (07:15 UTC) o por ejecución manual. Cambiar código o configuración no consulta la FAF. Lee el calendario del equipo, la clasificación y el campo de los partidos programados. Valida la temporada y los rivales antes de guardar. La fecha de actualización refleja el último cambio deportivo. Solo si hay diferencias en los datos se escribe el archivo, se valida y se solicita la publicación en GitHub Pages. Una respuesta vacía o recortada deja intacta la última versión válida.
 
 La temporada 2026/27 ya está configurada en `data/faf-config.json`: **Tercera División F7, grupo A**, equipo `22788077`, grupo `25027571`. Para cambiar de competición se actualizan:
 

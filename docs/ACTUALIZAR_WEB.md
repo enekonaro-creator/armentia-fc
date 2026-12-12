@@ -25,7 +25,7 @@ La liga 2026/27 está conectada al grupo A de Tercera División F7 (grupo `25027
 }
 ```
 
-Los cambios de configuración ejecutan automáticamente la sincronización. También puedes usar **Actions → Sincronizar Federación → Run workflow**. Se comprueba cada día y se publica en GitHub Pages cuando hay cambios. Si falla la lectura, conserva los últimos datos válidos.
+Los cambios de configuración se usan en la siguiente sincronización diaria. También puedes usar **Actions → Sincronizar Federación → Run workflow**. Se comprueba cada día y se publica en GitHub Pages cuando hay cambios. Si falla la lectura, conserva los últimos datos válidos.
 
 Las fechas sin horario se guardan como `AAAA-MM-DD` y aparecen con «Hora por confirmar». El campo se obtiene de la jornada oficial cuando está publicado.
 

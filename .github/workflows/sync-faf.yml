@@ -1,12 +1,6 @@
 name: Sincronizar Federación
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - data/faf-config.json
-      - scripts/sync-faf.mjs
-      - .github/workflows/sync-faf.yml
   schedule:
     - cron: "15 7 * * *"
   workflow_dispatch:
@@ -24,17 +18,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar web
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Preparar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: Leer datos de la FAF
+        id: read
         run: node scripts/sync-faf.mjs
       - name: Validar web
+        if: steps.read.outputs.changed == 'true'
         run: npm test
       - name: Publicar si hay cambios
         id: publish
+        if: steps.read.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,7 +41,7 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Actualizar GitHub Pages
-        if: steps.publish.outputs.changed == 'true' || github.event_name == 'push'
+        if: steps.publish.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

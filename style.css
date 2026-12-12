@@ -338,6 +338,8 @@ h3 {
   isolation: isolate;
 }
 
+.hero > picture { display: contents; }
+
 .hero-media,
 .hero-shade {
   position: absolute;
@@ -479,6 +481,7 @@ h3 {
 }
 
 .match-card-next::after {
+  pointer-events: none;
   content: "";
   position: absolute;
   right: -70px;
@@ -587,6 +590,7 @@ h3 {
 }
 
 .panel-heading {
+  flex-wrap: wrap;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -604,7 +608,8 @@ h3 {
 }
 
 .data-status {
-  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 7px 10px;
   border: 1px solid rgba(11, 11, 11, 0.14);
   border-radius: 999px;
@@ -673,21 +678,18 @@ h3 {
   font-size: 0.72rem;
 }
 
-.fixture-result,
-.fixture-time {
+.fixture-result {
   grid-row: 1;
   grid-column: 3;
-}
-
-.fixture-result {
   font-family: var(--display);
   font-size: 1.7rem;
 }
 
-.fixture-time {
-  color: #716b64;
-  font-size: 0.72rem;
-}
+.fixture-row:not(:has(.fixture-result)) .fixture-opponent { grid-column: 2 / -1; }
+.match-shortcuts, .fixture-row .match-actions:empty, .match-card .match-actions:empty { display: none; }
+.fixture-group { min-width: 0; }
+.match-card-next .match-actions { position: relative; z-index: 1; }
+.match-card:not(.match-card-next) .match-label { color: #993700; }
 
 .panel-empty,
 .stats-empty {
@@ -714,8 +716,10 @@ h3 {
 }
 
 .standings-table th:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
   width: 100%;
-  min-width: 155px;
+  min-width: 125px;
   text-align: left;
 }
 
@@ -1370,8 +1374,9 @@ h3 {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .match-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .fixture-groups {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1438,6 +1443,11 @@ h3 {
     gap: 20px;
   }
 
+  .panel-heading { gap: 12px; }
+  .standings-table th, .standings-table td { padding: 10px 4px; }
+  .standings-table th:nth-child(2) { position: sticky; left: 0; background: white; }
+  .standings-table .is-armentia th { background: #ffede3; }
+  .competition-panel { padding: 20px 14px; }
   .match-card {
     min-height: 315px;
   }

@@ -67,7 +67,8 @@
         "goals": 0,
         "assists": 1
       }
-    ]
+    ],
+    "reportUrl": "https://www.instagram.com/p/DgVrDNolRsB/"
   },
   "matches": [
     {
@@ -150,7 +151,8 @@
           "goals": 1,
           "assists": 0
         }
-      ]
+      ],
+      "reportUrl": "https://www.instagram.com/p/DepWJljiD8R/"
     },
     {
       "round": 3,
@@ -297,7 +299,8 @@
           "goals": 0,
           "assists": 1
         }
-      ]
+      ],
+      "reportUrl": "https://www.instagram.com/p/Dfxm85vCt9r/"
     },
     {
       "round": 7,
@@ -333,7 +336,8 @@
           "goals": 0,
           "assists": 2
         }
-      ]
+      ],
+      "reportUrl": "https://www.instagram.com/p/DgA2TZDCmxt/"
     },
     {
       "round": 8,
@@ -384,7 +388,8 @@
           "goals": 0,
           "assists": 1
         }
-      ]
+      ],
+      "reportUrl": "https://www.instagram.com/p/DgVrDNolRsB/"
     },
     {
       "round": 9,
@@ -935,7 +940,7 @@
       "loading": "Kargatzen…",
       "nextMatch": "Hurrengo partida",
       "lastMatch": "Azken emaitza",
-      "matchPending": "2026/27 egutegia argitaratu bezain laster agertuko da hemen.",
+      "matchPending": "Hurrengo partida baieztatu gabe.",
       "resultPending": "Denboraldia hasi ondoren agertuko dira emaitzak.",
       "home": "Etxean",
       "away": "Kanpoan",
@@ -944,11 +949,11 @@
       "standingsEyebrow": "Liga",
       "standingsTitle": "Sailkapena",
       "waitingData": "FAF datuen zain",
-      "syncedData": "Automatikoki eguneratua",
+      "syncedData": "FAF · Azken aldaketa",
       "playedMatches": "Jokatutakoak",
       "upcomingMatches": "Hurrengoak",
       "noPlayedMatches": "Oraindik ez dago jokatutako partidarik.",
-      "noUpcomingMatches": "FAFek egutegia argitaratzen duenean agertuko da.",
+      "noUpcomingMatches": "Ez dago hurrengo partidarik iragarrita.",
       "noStandings": "Sailkapena FAFek argitaratzen duenean agertuko da.",
       "roundShort": "J",
       "pending": "Zehazteke",
@@ -1006,7 +1011,9 @@
       "followLive": "Zuzenekoak eta bideoak",
       "scoreNotice": "Taldeak baieztatutako emaitza. FAFeko sailkapena zuzentzeko zain.",
       "calendarNote": "Ordua baieztatuta duten partidak bakarrik. Ordutegia aldatzen bada, gehitu berriro.",
-      "downloadCalendar": "Deskargatu egutegia"
+      "downloadCalendar": "Deskargatu egutegia",
+      "awaitingScore": "Emaitzaren zain",
+      "menuClose": "Menua itxi"
     },
     "es": {
       "skipLink": "Ir al contenido",
@@ -1028,7 +1035,7 @@
       "loading": "Cargando…",
       "nextMatch": "Próximo partido",
       "lastMatch": "Último resultado",
-      "matchPending": "Aparecerá aquí cuando se publique el calendario 2026/27.",
+      "matchPending": "Próximo partido pendiente de confirmación.",
       "resultPending": "Los resultados aparecerán cuando empiece la temporada.",
       "home": "En casa",
       "away": "Fuera",
@@ -1037,11 +1044,11 @@
       "standingsEyebrow": "Liga",
       "standingsTitle": "Clasificación",
       "waitingData": "Esperando datos de la FAF",
-      "syncedData": "Actualizado automáticamente",
+      "syncedData": "FAF · Último cambio",
       "playedMatches": "Jugados",
       "upcomingMatches": "Próximos",
       "noPlayedMatches": "Todavía no hay partidos jugados.",
-      "noUpcomingMatches": "Aparecerá cuando la FAF publique el calendario.",
+      "noUpcomingMatches": "No hay próximos partidos anunciados.",
       "noStandings": "Aparecerá cuando la FAF publique la clasificación.",
       "roundShort": "J",
       "pending": "Por confirmar",
@@ -1099,7 +1106,9 @@
       "followLive": "Directos y vídeos",
       "scoreNotice": "Resultado confirmado por el club. Pendiente de corrección en la clasificación de la FAF.",
       "calendarNote": "Solo partidos con hora confirmada. Si cambia el horario, vuelve a añadirlos.",
-      "downloadCalendar": "Descargar calendario"
+      "downloadCalendar": "Descargar calendario",
+      "awaitingScore": "Resultado pendiente",
+      "menuClose": "Cerrar menú"
     }
   },
   "competition": {

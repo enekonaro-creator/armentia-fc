@@ -20,12 +20,15 @@ function checkMatch(match, label, needsScore = false) {
 
   check(typeof match.opponent === "string" && match.opponent.trim(), `${label}.opponent es obligatorio.`);
   check(typeof match.date === "string" && !Number.isNaN(Date.parse(match.date)), `${label}.date debe ser una fecha ISO válida.`);
+  if (typeof match.date === "string") {
+    check(/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(match.date), `${label}: falta la zona horaria o el formato ISO es incorrecto.`);
+  }
   check(typeof match.home === "boolean", `${label}.home debe ser true o false.`);
   check(typeof match.venue === "string", `${label}.venue debe ser texto.`);
   check(typeof match.competition?.eu === "string", `${label}.competition.eu es obligatorio.`);
   check(typeof match.competition?.es === "string", `${label}.competition.es es obligatorio.`);
 
-  if (needsScore) {
+  if (needsScore || match.goalsFor != null || match.goalsAgainst != null) {
     check(Number.isInteger(match.goalsFor) && match.goalsFor >= 0, `${label}.goalsFor debe ser un entero positivo o cero.`);
     check(Number.isInteger(match.goalsAgainst) && match.goalsAgainst >= 0, `${label}.goalsAgainst debe ser un entero positivo o cero.`);
   }
@@ -51,26 +54,40 @@ for (const player of data.players) {
   jerseyNumbers.add(player.number);
 }
 
-for (const stat of data.playerStats) {
-  check(Number.isInteger(stat.number) ? jerseyNumbers.has(stat.number) : typeof stat.name === "string" && stat.name.trim().length > 0, `Estadística sin jugador válido: ${stat.number ?? stat.name}`);
-  check(Number.isInteger(stat.goals) && stat.goals >= 0, `Goles inválidos para el dorsal ${stat.number}.`);
-  check(Number.isInteger(stat.assists) && stat.assists >= 0, `Asistencias inválidas para el dorsal ${stat.number}.`);
+function validateStats(stats, label) {
+  const seen = new Set();
+  for (const stat of stats) {
+    const id = stat.number ?? stat.name?.trim().toLowerCase();
+    check(!seen.has(id), `${label}: jugador duplicado ${id}`);
+    seen.add(id);
+    check(Number.isInteger(stat.number) ? jerseyNumbers.has(stat.number) : typeof stat.name === "string" && stat.name.trim().length > 0, `Estadística sin jugador válido: ${stat.number ?? stat.name}`);
+    check(Number.isInteger(stat.goals) && stat.goals >= 0, `Goles inválidos para el dorsal ${stat.number}.`);
+    check(Number.isInteger(stat.assists) && stat.assists >= 0, `Asistencias inválidas para el dorsal ${stat.number}.`);
+  }
 }
 
+validateStats(data.playerStats, "Totales");
+check(new Set(data.matches.map(m => m.round)).size === data.matches.length, "Hay jornadas repetidas.");
 for (const [index, match] of data.matches.entries()) {
   checkMatch(match, `matches[${index}]`, Number.isInteger(match?.goalsFor));
   if (match.playerStats?.length) {
+    validateStats(match.playerStats, "J" + match.round);
     check(match.playerStats.reduce((sum, stat) => sum + stat.goals, 0) === match.goalsFor, `Jornada ${match.round}: los goles individuales no coinciden con el marcador.`);
   }
   check(Number.isInteger(match.round) && match.round > 0, `matches[${index}].round debe ser una jornada válida.`);
 }
 
+if (data.standings.length) {
+  check(data.standings.filter(t => t.isArmentia).length === 1, "La tabla debe identificar una sola vez a Armentia FC.");
+  check(new Set(data.standings.map(t => t.position)).size === data.standings.length, "Puestos repetidos en la clasificación.");
+}
 for (const [index, team] of data.standings.entries()) {
   check(Number.isInteger(team.position) && team.position > 0, `standings[${index}].position no es válida.`);
   check(typeof team.team === "string" && team.team.trim(), `standings[${index}].team es obligatorio.`);
   for (const field of ["points", "played", "won", "drawn", "lost", "goalsFor", "goalsAgainst"]) {
     check(Number.isInteger(team[field]) && team[field] >= 0, `standings[${index}].${field} no es válido.`);
   }
+  check(team.played === team.won + team.drawn + team.lost, `Partidos descuadrados para ${team.team}.`);
   check(typeof team.isArmentia === "boolean", `standings[${index}].isArmentia debe ser booleano.`);
 }
 
@@ -93,6 +110,7 @@ const assetPaths = new Set([
   ...data.sponsors.map((item) => item.logo),
   ...data.gallery.map((item) => item.src),
   "assets/images/escudo.png",
+  "assets/images/gallery/equipo.webp",
   "assets/images/gallery/equipo.jpg"
 ]);
 

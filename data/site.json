@@ -5,7 +5,7 @@
   "standingsUrl": "https://www.faf-aff.eus/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=25027571&codcompeticion=24057902",
   "dataSource": {
     "type": "faf",
-    "updatedAt": "2026-12-04T15:57:02.558Z"
+    "updatedAt": "2026-12-12T00:29:32.519Z"
   },
   "nextMatch": {
     "round": 9,
@@ -400,9 +400,9 @@
     {
       "round": 10,
       "opponent": "BIRRAREAL FC",
-      "date": "2026-12-20",
+      "date": "2026-12-20T11:30:00+01:00",
       "home": true,
-      "venue": "",
+      "venue": "SANSOMENDI-2",
       "competition": {
         "eu": "F7 3. maila · A taldea",
         "es": "3ª División F7 · Grupo A"

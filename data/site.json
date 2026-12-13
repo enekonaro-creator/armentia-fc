@@ -8,6 +8,17 @@
     "updatedAt": "2026-12-12T00:29:32.519Z"
   },
   "nextMatch": {
+    "round": 10,
+    "opponent": "BIRRAREAL FC",
+    "date": "2026-12-20T11:30:00+01:00",
+    "home": true,
+    "venue": "SANSOMENDI-2",
+    "competition": {
+      "eu": "F7 3. maila · A taldea",
+      "es": "3ª División F7 · Grupo A"
+    }
+  },
+  "lastMatch": {
     "round": 9,
     "opponent": "AKERBELTZ KIROL KLUBA",
     "date": "2026-12-13T18:00:00+01:00",
@@ -16,59 +27,27 @@
     "competition": {
       "eu": "F7 3. maila · A taldea",
       "es": "3ª División F7 · Grupo A"
-    }
-  },
-  "lastMatch": {
-    "round": 8,
-    "opponent": "TAPADERA FC",
-    "date": "2026-11-29T10:30:00+01:00",
-    "home": true,
-    "venue": "LA VITORIANA-2",
-    "competition": {
-      "eu": "F7 3. maila · A taldea",
-      "es": "3ª División F7 · Grupo A"
     },
-    "goalsFor": 6,
-    "goalsAgainst": 2,
-    "mvp": "Sarri",
+    "goalsFor": 3,
+    "goalsAgainst": 5,
+    "clubReported": true,
     "playerStats": [
-      {
-        "number": 59,
-        "goals": 2,
-        "assists": 0
-      },
       {
         "number": 69,
         "goals": 1,
         "assists": 1
       },
       {
-        "number": 17,
-        "goals": 1,
-        "assists": 1
-      },
-      {
-        "number": 21,
-        "goals": 1,
-        "assists": 0
-      },
-      {
         "number": 10,
         "goals": 1,
-        "assists": 0
+        "assists": 1
       },
       {
         "number": 7,
-        "goals": 0,
-        "assists": 3
-      },
-      {
-        "number": 16,
-        "goals": 0,
-        "assists": 1
+        "goals": 1,
+        "assists": 0
       }
-    ],
-    "reportUrl": "https://www.instagram.com/p/DgVrDNolRsB/"
+    ]
   },
   "matches": [
     {
@@ -400,7 +379,27 @@
       "competition": {
         "eu": "F7 3. maila · A taldea",
         "es": "3ª División F7 · Grupo A"
-      }
+      },
+      "goalsFor": 3,
+      "goalsAgainst": 5,
+      "clubReported": true,
+      "playerStats": [
+        {
+          "number": 69,
+          "goals": 1,
+          "assists": 1
+        },
+        {
+          "number": 10,
+          "goals": 1,
+          "assists": 1
+        },
+        {
+          "number": 7,
+          "goals": 1,
+          "assists": 0
+        }
+      ]
     },
     {
       "round": 10,
@@ -722,7 +721,7 @@
     },
     {
       "number": 7,
-      "goals": 4,
+      "goals": 5,
       "assists": 7
     },
     {
@@ -752,13 +751,13 @@
     },
     {
       "number": 10,
-      "goals": 6,
-      "assists": 1
+      "goals": 7,
+      "assists": 2
     },
     {
       "number": 69,
-      "goals": 2,
-      "assists": 1
+      "goals": 3,
+      "assists": 2
     },
     {
       "number": 6,

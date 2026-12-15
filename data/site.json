@@ -5,7 +5,7 @@
   "standingsUrl": "https://www.faf-aff.eus/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=25027571&codcompeticion=24057902",
   "dataSource": {
     "type": "faf",
-    "updatedAt": "2026-12-12T00:29:32.519Z"
+    "updatedAt": "2026-12-15T03:36:19.051Z"
   },
   "nextMatch": {
     "round": 10,
@@ -30,7 +30,7 @@
     },
     "goalsFor": 3,
     "goalsAgainst": 5,
-    "clubReported": true,
+    "mvp": "Puelles",
     "playerStats": [
       {
         "number": 69,
@@ -47,8 +47,7 @@
         "goals": 1,
         "assists": 0
       }
-    ],
-    "mvp": "Puelles"
+    ]
   },
   "matches": [
     {
@@ -119,6 +118,7 @@
       },
       "goalsFor": 3,
       "goalsAgainst": 7,
+      "reportUrl": "https://www.instagram.com/p/DepWJljiD8R/",
       "mvp": "Ruiki",
       "playerStats": [
         {
@@ -131,8 +131,7 @@
           "goals": 1,
           "assists": 0
         }
-      ],
-      "reportUrl": "https://www.instagram.com/p/DepWJljiD8R/"
+      ]
     },
     {
       "round": 3,
@@ -267,6 +266,7 @@
       },
       "goalsFor": 1,
       "goalsAgainst": 3,
+      "reportUrl": "https://www.instagram.com/p/Dfxm85vCt9r/",
       "mvp": "Iván",
       "playerStats": [
         {
@@ -279,8 +279,7 @@
           "goals": 0,
           "assists": 1
         }
-      ],
-      "reportUrl": "https://www.instagram.com/p/Dfxm85vCt9r/"
+      ]
     },
     {
       "round": 7,
@@ -294,6 +293,7 @@
       },
       "goalsFor": 4,
       "goalsAgainst": 4,
+      "reportUrl": "https://www.instagram.com/p/DgA2TZDCmxt/",
       "mvp": "Sarri",
       "playerStats": [
         {
@@ -316,8 +316,7 @@
           "goals": 0,
           "assists": 2
         }
-      ],
-      "reportUrl": "https://www.instagram.com/p/DgA2TZDCmxt/"
+      ]
     },
     {
       "round": 8,
@@ -331,6 +330,7 @@
       },
       "goalsFor": 6,
       "goalsAgainst": 2,
+      "reportUrl": "https://www.instagram.com/p/DgVrDNolRsB/",
       "mvp": "Sarri",
       "playerStats": [
         {
@@ -368,8 +368,7 @@
           "goals": 0,
           "assists": 1
         }
-      ],
-      "reportUrl": "https://www.instagram.com/p/DgVrDNolRsB/"
+      ]
     },
     {
       "round": 9,
@@ -383,7 +382,7 @@
       },
       "goalsFor": 3,
       "goalsAgainst": 5,
-      "clubReported": true,
+      "mvp": "Puelles",
       "playerStats": [
         {
           "number": 69,
@@ -400,8 +399,7 @@
           "goals": 1,
           "assists": 0
         }
-      ],
-      "mvp": "Puelles"
+      ]
     },
     {
       "round": 10,
@@ -496,62 +494,62 @@
     {
       "position": 1,
       "team": "AKERBELTZ KIROL KLUBA",
-      "points": 24,
-      "played": 8,
-      "won": 8,
+      "points": 27,
+      "played": 9,
+      "won": 9,
       "drawn": 0,
       "lost": 0,
-      "goalsFor": 39,
-      "goalsAgainst": 7,
+      "goalsFor": 44,
+      "goalsAgainst": 10,
       "isArmentia": false
     },
     {
       "position": 2,
       "team": "CERVECERÍA TXISTU",
-      "points": 22,
-      "played": 8,
-      "won": 7,
+      "points": 25,
+      "played": 9,
+      "won": 8,
       "drawn": 1,
       "lost": 0,
-      "goalsFor": 28,
-      "goalsAgainst": 11,
+      "goalsFor": 35,
+      "goalsAgainst": 14,
       "isArmentia": false
     },
     {
       "position": 3,
       "team": "NIUTIM F7",
-      "points": 16,
-      "played": 8,
-      "won": 5,
+      "points": 19,
+      "played": 9,
+      "won": 6,
       "drawn": 1,
       "lost": 2,
-      "goalsFor": 28,
-      "goalsAgainst": 16,
+      "goalsFor": 34,
+      "goalsAgainst": 19,
       "isArmentia": false
     },
     {
       "position": 4,
-      "team": "ARMENTIA F.C.",
-      "points": 16,
-      "played": 8,
-      "won": 5,
+      "team": "FOJANSA INTER-GASTEIZ F7",
+      "points": 19,
+      "played": 9,
+      "won": 6,
       "drawn": 1,
       "lost": 2,
-      "goalsFor": 34,
-      "goalsAgainst": 23,
-      "isArmentia": true
+      "goalsFor": 23,
+      "goalsAgainst": 19,
+      "isArmentia": false
     },
     {
       "position": 5,
-      "team": "FOJANSA INTER-GASTEIZ F7",
+      "team": "ARMENTIA F.C.",
       "points": 16,
-      "played": 8,
+      "played": 9,
       "won": 5,
       "drawn": 1,
-      "lost": 2,
-      "goalsFor": 19,
-      "goalsAgainst": 18,
-      "isArmentia": false
+      "lost": 3,
+      "goalsFor": 37,
+      "goalsAgainst": 28,
+      "isArmentia": true
     },
     {
       "position": 6,
@@ -579,134 +577,134 @@
     },
     {
       "position": 8,
-      "team": "BIRRAREAL FC",
-      "points": 12,
-      "played": 8,
+      "team": "LA MANDARINA MECANICA FC",
+      "points": 13,
+      "played": 9,
       "won": 4,
-      "drawn": 0,
+      "drawn": 1,
       "lost": 4,
-      "goalsFor": 16,
-      "goalsAgainst": 17,
+      "goalsFor": 28,
+      "goalsAgainst": 23,
       "isArmentia": false
     },
     {
       "position": 9,
-      "team": "LA MANDARINA MECANICA FC",
-      "points": 10,
-      "played": 8,
-      "won": 3,
+      "team": "WORLD INTER",
+      "points": 13,
+      "played": 9,
+      "won": 4,
       "drawn": 1,
       "lost": 4,
-      "goalsFor": 23,
-      "goalsAgainst": 20,
+      "goalsFor": 25,
+      "goalsAgainst": 30,
       "isArmentia": false
     },
     {
       "position": 10,
-      "team": "PARTIZAN BO",
-      "points": 10,
-      "played": 8,
-      "won": 3,
-      "drawn": 1,
-      "lost": 4,
-      "goalsFor": 18,
-      "goalsAgainst": 24,
+      "team": "BIRRAREAL FC",
+      "points": 12,
+      "played": 9,
+      "won": 4,
+      "drawn": 0,
+      "lost": 5,
+      "goalsFor": 16,
+      "goalsAgainst": 20,
       "isArmentia": false
     },
     {
       "position": 11,
-      "team": "WORLD INTER",
+      "team": "PARTIZAN BO",
       "points": 10,
-      "played": 8,
+      "played": 9,
       "won": 3,
       "drawn": 1,
-      "lost": 4,
-      "goalsFor": 17,
-      "goalsAgainst": 30,
+      "lost": 5,
+      "goalsFor": 19,
+      "goalsAgainst": 28,
       "isArmentia": false
     },
     {
       "position": 12,
       "team": "BAR ALHAMBRA",
       "points": 9,
-      "played": 8,
+      "played": 9,
       "won": 2,
       "drawn": 3,
-      "lost": 3,
-      "goalsFor": 18,
-      "goalsAgainst": 24,
+      "lost": 4,
+      "goalsFor": 20,
+      "goalsAgainst": 27,
       "isArmentia": false
     },
     {
       "position": 13,
       "team": "TAPADERA FC",
       "points": 8,
-      "played": 8,
+      "played": 9,
       "won": 2,
       "drawn": 2,
-      "lost": 4,
-      "goalsFor": 27,
-      "goalsAgainst": 30,
+      "lost": 5,
+      "goalsFor": 30,
+      "goalsAgainst": 37,
       "isArmentia": false
     },
     {
       "position": 14,
       "team": "GAZTES FC",
       "points": 8,
-      "played": 7,
+      "played": 8,
       "won": 2,
       "drawn": 2,
-      "lost": 3,
-      "goalsFor": 15,
-      "goalsAgainst": 20,
+      "lost": 4,
+      "goalsFor": 18,
+      "goalsAgainst": 26,
       "isArmentia": false
     },
     {
       "position": 15,
-      "team": "MACABI DE LEVANTAR",
-      "points": 6,
-      "played": 7,
+      "team": "ROCK CIRCUS",
+      "points": 7,
+      "played": 9,
       "won": 2,
-      "drawn": 0,
-      "lost": 5,
-      "goalsFor": 17,
-      "goalsAgainst": 23,
+      "drawn": 1,
+      "lost": 6,
+      "goalsFor": 24,
+      "goalsAgainst": 44,
       "isArmentia": false
     },
     {
       "position": 16,
-      "team": "ROCK CIRCUS",
-      "points": 4,
-      "played": 8,
-      "won": 1,
-      "drawn": 1,
-      "lost": 6,
-      "goalsFor": 21,
-      "goalsAgainst": 42,
+      "team": "VASCOS DA GAMA",
+      "points": 6,
+      "played": 9,
+      "won": 2,
+      "drawn": 0,
+      "lost": 7,
+      "goalsFor": 16,
+      "goalsAgainst": 24,
       "isArmentia": false
     },
     {
       "position": 17,
-      "team": "VASCOS DA GAMA",
-      "points": 3,
+      "team": "MACABI DE LEVANTAR",
+      "points": 6,
       "played": 8,
-      "won": 1,
+      "won": 2,
       "drawn": 0,
-      "lost": 7,
-      "goalsFor": 13,
-      "goalsAgainst": 24,
+      "lost": 6,
+      "goalsFor": 17,
+      "goalsAgainst": 31,
       "isArmentia": false
     },
     {
       "position": 18,
       "team": "MATURE LOVERS",
       "points": 1,
-      "played": 8,
+      "played": 9,
       "won": 0,
       "drawn": 1,
-      "lost": 7,
-      "goalsFor": 9,
-      "goalsAgainst": 32,
+      "lost": 8,
+      "goalsFor": 12,
+      "goalsAgainst": 37,
       "isArmentia": false
     }
   ],

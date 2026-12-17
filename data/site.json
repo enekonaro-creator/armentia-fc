@@ -5,7 +5,7 @@
   "standingsUrl": "https://www.faf-aff.eus/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=25027571&codcompeticion=24057902",
   "dataSource": {
     "type": "faf",
-    "updatedAt": "2026-12-15T03:36:19.051Z"
+    "updatedAt": "2026-12-17T14:21:18.577Z"
   },
   "nextMatch": {
     "round": 10,
@@ -541,6 +541,18 @@
     },
     {
       "position": 5,
+      "team": "ESKALON CV",
+      "points": 17,
+      "played": 9,
+      "won": 5,
+      "drawn": 2,
+      "lost": 2,
+      "goalsFor": 32,
+      "goalsAgainst": 17,
+      "isArmentia": false
+    },
+    {
+      "position": 6,
       "team": "ARMENTIA F.C.",
       "points": 16,
       "played": 9,
@@ -552,27 +564,15 @@
       "isArmentia": true
     },
     {
-      "position": 6,
-      "team": "ESKALON CV",
-      "points": 14,
-      "played": 8,
-      "won": 4,
-      "drawn": 2,
-      "lost": 2,
-      "goalsFor": 29,
-      "goalsAgainst": 17,
-      "isArmentia": false
-    },
-    {
       "position": 7,
       "team": "DUFF F.C.",
       "points": 14,
-      "played": 8,
+      "played": 9,
       "won": 4,
       "drawn": 2,
-      "lost": 2,
+      "lost": 3,
       "goalsFor": 25,
-      "goalsAgainst": 18,
+      "goalsAgainst": 21,
       "isArmentia": false
     },
     {
